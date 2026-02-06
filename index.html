@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Emmie ❤️</title>
+<link rel="icon" type="image/png" href="images/favicon_io/favicon-32x32.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffafbd, #ffc3a0, #ff77aa);
+  background-size: 400% 400%;
+  animation: gradient 12s ease infinite;
+  overflow-x: hidden;
+  color: white;
+}
+
+@keyframes gradient {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* 💌 LOCK SCREEN */
+#lockScreen {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #1a002e, #3a005f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 999;
+  padding: 30px;
+  transition: opacity 1s ease;
+}
+
+#lockScreen.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lock-card {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 26px;
+  padding: 40px 25px;
+  animation: fadeUp 1.5s ease;
+}
+
+.lock-card h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+}
+
+.lock-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+.hidden { display: none; }
+
+/* MAIN CONTENT */
+.container {
+  padding: 20px;
+  max-width: 420px;
+  margin: auto;
+  text-align: center;
+}
+
+.card {
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(14px);
+  border-radius: 28px;
+  padding: 35px 22px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  animation: fadeUp 1.4s ease;
+}
+
+@keyframes fadeUp {
+  from {opacity: 0; transform: translateY(30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-weight: 300;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.heart {
+  font-size: 2.8rem;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {transform: scale(1);}
+  50% {transform: scale(1.25);}
+  100% {transform: scale(1);}
+}
+
+/* GALLERY */
+.gallery {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin: 20px 0;
+}
+
+.gallery img {
+  width: 75%;
+  max-width: 260px;
+  border-radius: 20px;
+  scroll-snap-align: center;
+  flex-shrink: 0;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% {transform: translateY(0);}
+  50% {transform: translateY(-10px);}
+}
+
+button {
+  border: none;
+  background: white;
+  color: #ff4f8b;
+  padding: 14px 30px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+button:active { transform: scale(0.95); }
+
+footer {
+  margin-top: 18px;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* FLOATING HEARTS */
+.heart-float {
+  position: fixed;
+  bottom: -20px;
+  font-size: 1.4rem;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  to {transform: translateY(-120vh); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 💌 LOCK SCREEN -->
+<div id="lockScreen">
+  <div class="lock-card">
+    <h1>For Emmie 💕</h1>
+    <p>
+      I made this just for you.<br><br>
+      Tap anywhere when you’re ready ✨
+    </p>
+  </div>
+</div>
+
+<!-- 🎶 MUSIC -->
+<audio id="bgMusic"></audio>
+
+<div class="container hidden" id="mainContent">
+  <div class="card">
+    <div class="heart">💖</div>
+
+    <h1>Happy Birthday, Emmie</h1>
+    <h2>You make the world softer ✨</h2>
+
+    <p>
+      Today is special because you exist.  
+      Your smile, your laugh, your beautiful heart —
+      they deserve to be celebrated endlessly.
+    </p>
+
+    <div class="gallery">
+      <img src="images/IMG-20260206-WA0010.jpg">
+      <img src="images/IMG-20260206-WA0008.jpg">
+      <img src="images/IMG-20260206-WA0009.jpg">
+      <img src="images/IMG-20260206-WA0011.jpg">
+    </div>
+
+    <button onclick="surprise()">A little surprise 🎁</button>
+    <footer>Made with love, just for you 💕</footer>
+  </div>
+</div>
+
+<script>
+/* 🎶 MUSIC MIXER WITH CROSSFADE */
+let songTimer = null;
+const SONG_DURATION = 20000; // 20 seconds
+
+const music = document.getElementById("bgMusic");
+const playlist = [
+  "music/Fantasia in Dm, K. 397.mp3",
+  "music/Nviiri the Storyteller - Birthday Song.mp3",
+  "music/Stevie Wonder - Happy Birthday.mp3",
+  "music/Rayvanny - Happy Birthday.mp3",
+].sort(() => Math.random() - 0.5);
+
+let index = 0;
+let started = false;
+
+function fadeIn() {
+  let v = 0;
+  music.volume = 0;
+  const i = setInterval(() => {
+    v += 0.02;
+    music.volume = Math.min(v, 0.6);
+    if (v >= 0.6) clearInterval(i);
+  }, 100);
+}
+
+function fadeOut(next) {
+  let v = music.volume;
+  const i = setInterval(() => {
+    v -= 0.02;
+    music.volume = Math.max(v, 0);
+    if (v <= 0) {
+      clearInterval(i);
+      next();
+    }
+  }, 100);
+}
+
+function playSong() {
+  clearTimeout(songTimer);
+
+  music.src = playlist[index];
+  music.currentTime = 0;
+  music.play().then(fadeIn).catch(()=>{});
+
+  // Schedule next song after 10 seconds
+  songTimer = setTimeout(() => {
+    fadeOut(playSong);
+  }, SONG_DURATION);
+
+  index = (index + 1) % playlist.length;
+}
+
+
+function startExperience() {
+  if (!started) {
+    started = true;
+
+    // unlock screen
+    document.getElementById("lockScreen").classList.add("fade-out");
+    setTimeout(() => {
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("mainContent").classList.remove("hidden");
+    }, 1000);
+
+    playSong();
+  }
+}
+
+document.body.addEventListener("click", startExperience);
+document.body.addEventListener("touchstart", startExperience);
+
+/* 💖 SURPRISE */
+function surprise() {
+  startExperience();
+  for (let i = 0; i < 30; i++) {
+    const h = document.createElement("div");
+    h.className = "heart-float";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (4 + Math.random() * 3) + "s";
+    h.innerText = ["💖","💕","💘","💝"][Math.floor(Math.random()*4)];
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 7000);
+  }
+  alert("🎂 Happy Birthday, Emmie ❤️ You are deeply loved ✨");
+  alert("🎂 On your birthday, I'm thinking about how much light and sparkle you freely dispense wherever you go, how your sunny smile lights up any gathering. ✨");
+  alert("🎂 Every birthday marks another year of you radiating positive, happy energy, contagious happiness that infects all who come in contact with you. ✨");
+  alert("🎂 May your next birthday find you the same-- glowing from within, beaming bright joy on everyone you meet. I feel blessed to know you. ✨");
+  alert("🎂 May God answer all your prayers and grant you the desires of your heart. ✨");
+  alert("🎂 Happy Birthday, Emmie ❤️  ✨");
+}
+</script>
+
+</body>
+</html>
